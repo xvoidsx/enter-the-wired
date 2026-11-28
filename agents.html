@@ -606,9 +606,20 @@ verified.</p>
 <p>The bar moves: <code>navi-bar top|bottom|left|right</code>, state in
 <code>~/.local/share/navi/waybar/position</code>. Bottom is a config flip; left/right
 is the rail design in <code>wired/waybar/config-vertical.jsonc</code> (launcher,
-workspaces, time-only clock, 13 status modules rotated 90° so they read
-down the bar; no window title, no nowplaying — a 50-char title rotated is
-~350px tall and neither fits a 768px rail).</p>
+workspaces, time-only clock, 13 status modules stacked (value over
+symbol, top-to-bottom like the clock — no rotation at all); no window
+title, no nowplaying — a 50-char title rotated is ~350px tall and
+neither fits a 768px rail). The clock is stacked (04 / -- / 15, three
+lines, no head tilt). <strong>Waybar's rotate:90 is counterclockwise, not
+clockwise</strong> — the first build read bottom-to-top and was flipped to 270
+(left) / 90 (right); the stacked design then replaced rotation entirely
+(2026-11-28) because it reads top-to-bottom with no head tilt. The
+scripts (weather, update, volume) stack themselves by reading
+navi-bar's state file (<code>~/.local/share/navi/waybar/position</code>) — left/
+right emits "value\nicon", top/bottom passes "icon value" through
+unchanged; the built-ins (network, battery, backlight) stack in the
+vertical config's format strings. navi-bar's generator no longer swaps
+any rotate (left and right share one template; only margins differ).</p>
 <ul>
 <li><strong>The live config is GENERATED, never the source.</strong> <code>navi-bar</code> builds
   <code>~/.config/waybar/config.jsonc</code> from the stock templates in
