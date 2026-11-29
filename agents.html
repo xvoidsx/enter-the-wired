@@ -667,9 +667,25 @@ accent, presence's proven hairline-breath pattern (6s steps(2)).</p>
   side-border eye via <code>currentColor</code> so any theme's accent becomes the
   indicator, scanlines rotated, the breathing accent hairline via
   <code>@navi-accent-faint</code> which each theme defines). It is theme-agnostic by
-  design; per-theme signature motion in vertical is still a later step.
-  Reload is a full waybar restart, not SIGUSR2 — same @keyframes lesson
+  design. Reload is a full waybar restart, not SIGUSR2 — same @keyframes lesson
   as the theme switcher.</li>
+<li><strong>Per-theme vertical motion (2026-11-29).</strong> A theme's signature motion
+  in vertical lives in its own fragment, <code>wired/waybar/positions/
+  vertical-&lt;theme&gt;.css</code>, appended AFTER the generic fragment by both
+  composers so its <code>window#waybar</code> animation wins. Wired glitches the
+  hairline white-&gt;pink-&gt;cyan (<code>wired-glitch-v</code>, keeps the scanlines);
+  matrix rains down the rail (<code>rain-fall-v</code>, replaces the scanlines);
+  nightshade's aurora drifts vertically (<code>aurora-drift-v</code>, replaces the
+  scanlines). Matrix and nightshade keep <code>rail-breathe</code> on the border;
+  wired's glitch replaces it (two animations on border-color would
+  fight). Themes without a fragment file keep the generic motion.
+  Both composers resolve the per-theme fragment the same way (user
+  shadows system) and concatenate theme + generic + per-theme, so they
+  stay byte-identical. <code>navi-bar</code>'s custom-theme path strips both the
+  generic and the per-theme fragment blocks (regex matches
+  <code>vertical (theme )?fragment</code>) so a stale theme motion never lingers.
+  <code>deploy_waybar_positions</code> already globs <code>*.css</code>, so new per-theme
+  fragments deploy with no installer change.</li>
 </ul>
   </div>
 
