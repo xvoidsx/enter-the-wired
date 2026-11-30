@@ -536,9 +536,21 @@ ships <strong>inlined</strong> as <code>wired/naviApps/catalog.js</code>, genera
 <code>apps.json</code> by <code>wired/naviApps/build-catalog.sh</code>. <strong>Re-run the script and
 push BOTH files whenever <code>apps.json</code> changes.</strong></p>
 <ul>
-<li><strong>Pass the app object to every card helper.</strong> A bare <code>${badgeFor()}</code>
+<li>
+<p><strong>Ladybird (2026-11-30):</strong> in the catalog as <code>native-ladybird</code>,
+  installed from Ladybird's own APT repo (Noble/24.04) via
+  <code>scripts/installers/ladybird-installer.sh</code> — NOT Flatpak, per Raven's
+  packaging call. The Noble repo works on trixie (Raven runs it that way).
+  No direct .deb download exists; the repo is the vendor route. naviApps
+  now carries all three engines: Chromium (Brave), Firefox, Ladybird.
+  WebKit is deliberately absent — nothing besides GNOME Web, and navi
+  won't pull in GNOME stuff just for it.</p>
+</li>
+<li>
+<p><strong>Pass the app object to every card helper.</strong> A bare <code>${badgeFor()}</code>
   threw on <code>a.source</code> and stuck the whole store on "loading curated apps"
-  — one uncaught TypeError kills the first render.</li>
+  — one uncaught TypeError kills the first render.</p>
+</li>
 <li><strong>Attribute third-party agents honestly.</strong> omp is Can Bölük's fork of
   pi, hermes is Nous Research's, herdr is Can Celik's, Muse Code is Meta's
   harness for Muse models. navi ships and themes them; it doesn't own
