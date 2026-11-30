@@ -664,11 +664,20 @@ accent, presence's proven hairline-breath pattern (6s steps(2)).</p>
   top/bottom is a real answer (no fragment), not a missing one.</li>
 <li><strong>Vertical CSS is a fragment, not a theme.</strong> <code>wired/waybar/positions/
   vertical-{left,right}.css</code> holds only layout (tight rail padding, the
-  side-border eye via <code>currentColor</code> so any theme's accent becomes the
+  side-border eye via <code>@navi-accent</code> so the theme's accent becomes the
   indicator, scanlines rotated, the breathing accent hairline via
   <code>@navi-accent-faint</code> which each theme defines). It is theme-agnostic by
   design. Reload is a full waybar restart, not SIGUSR2 — same @keyframes lesson
   as the theme switcher.</li>
+<li><strong>The workspace eye is @navi-accent, not currentColor (2026-11-30).</strong>
+  The eye was <code>border-right/left-color: currentColor</code>, on the theory that
+  the focused button's text colour IS the accent. It isn't — in half the
+  themes the focused text is white (neon-tube, patchbay, nightshade,
+  wired, glass), so the active workspace got a 2px solid white stripe on
+  its inner edge, reading as a white quarter-side. <code>@navi-accent</code> is the
+  accent by definition in every theme, so the eye is now the accent
+  everywhere (white only where white IS the accent: refined-obsidian,
+  hollow). Caught by Raven's screenshot on neon-tube, 30 Nov.</li>
 <li><strong>Per-theme vertical motion (2026-11-29).</strong> A theme's signature motion
   in vertical lives in its own fragment, <code>wired/waybar/positions/
   vertical-&lt;theme&gt;.css</code>, appended AFTER the generic fragment by both
