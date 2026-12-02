@@ -610,6 +610,31 @@ installed and enabled with Moonshine Base preconfigured so dictation
 works out of the box. Open thread: Hey Lain's STT is faster-whisper
 today — Moonshine is a candidate replacement, but bench it on real
 hardware before switching her over.</p>
+<h2>Mono font: OpenMono (2026-12-01)</h2>
+<p>OpenMono is navi's default mono, replacing JetBrains Mono (Raven's call,
+1 Dec — he loves the font; it also became navidroid's default the same
+night, v0.2.3-openmono). OpenMono 1.001, Anomaly, OFL, built on Iosevka.</p>
+<ul>
+<li><strong>Two family names, two slots.</strong> Terminals use <strong>"OpenMono Nerd"</strong>
+  (10,876 icons, one cell each — foot, alacritty, kitty, waybar). The
+  editor/UI mono is <strong>"OpenMono"</strong> (conky, SDDM greeter, qutebrowser,
+  sumi). Don't mix them: the base font draws some symbols two cells
+  wide, which is fine in an editor and wrong in a terminal.</li>
+<li><strong>Delivery:</strong> <code>install.sh</code>'s <code>setup_fonts()</code> downloads both at install
+  time. Nerd comes as the release zip (<code>OpenMonoNerd-1.001.zip</code>) and is
+  unzipped with <code>-j</code> to flatten it — the zip nests its TTFs under
+  <code>OpenMonoNerd-1.001/ttf/</code>, and a plain unzip would bury them and
+  break the already-installed guard. Base comes as the 5 individual
+  TTFs we need (Regular, Bold, Italic, Light, SemiBold) from
+  <code>raw.githubusercontent.com</code> — the full base zip is 50MB for 90 styles.
+  Guards per file/dir so re-runs are cheap; <code>fc-cache</code> after.</li>
+<li><strong>fonts-jetbrains-mono stays in the PKGS line for now</strong> (fallback;
+  removing it is a separate later call).</li>
+<li><strong>SDDM greeter is the one to eyeball:</strong> it was a designed lock-screen
+  look in JetBrains Mono (Light and DemiBold weights). OpenMono has
+  Light 300 and SemiBold 600, which cover those weights — but check the
+  greeter on hardware after the swap.</li>
+</ul>
 <h2>The one-sentence version</h2>
 <p>Probe, don't guess; test the real shape on real hardware; preserve the
 user's customizations; log everything; and never claim what you haven't
