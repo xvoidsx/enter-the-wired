@@ -159,6 +159,19 @@
   <p class="lede">Release announcements and project updates, newest first. Older posts live in the archive below.</p>
 
   <article class="post">
+    <p class="date">02 DECEMBER 2026</p>
+    <h2>eiri: OpenMono is the new default mono, the bar goes vertical, and Ladybird joins the catalog</h2>
+    <p><strong>A lot has landed on eiri since 1.7, and it's all headed to 1.8.</strong> A new default mono font, a waybar that moves to any edge, a third browser engine in the catalog, and a Matrix client that got a lot prettier.</p>
+    <p><strong>OpenMono is the new default mono.</strong> It's from Anomaly (the OpenCode people), built on Iosevka, OFL-licensed — 9 weights, 5 widths, and the widths are the superpower: it reads a touch narrower than JetBrains Mono, so more fits on a line without feeling cramped. OpenMono Nerd (10,876 icons, every glyph one cell wide) is the terminal and waybar font now; the base family covers conky, the SDDM greeter, qutebrowser, rofi, dmenu, dunst, polybar, the switcher, the volume OSD, and the lock screen. It's been verified on real hardware — rofi, conky, and waybar all rendering in it — and the verdict is in: this is our font now.</p>
+    <p><strong>The bar goes vertical.</strong> <code>navi-bar top|bottom|left|right</code> moves the waybar to any edge of the screen. Left and right build a vertical rail — launcher, workspaces I–X, time, and the status modules, with the presence pink eye as a side bar. Top reverts to the familiar horizontal bar. All fifteen themes carry their own vertical fragments now, so the rail looks right in every theme. One deliberate choice: the vertical rail stays empty where a window title would go. The gap is breathing room, not a space to fill.</p>
+    <p><strong>Ladybird joins the catalog.</strong> The independent browser engine is now a native install in naviApps — from its own APT repo, not a flatpak — alongside Chromium and Firefox. navi's stance is to support all three favourite engines and their forks, not pick a winner. No WebKit, though: nothing besides GNOME Web uses it, and we're not pulling in GNOME stuff for it.</p>
+    <p><strong>cyberia 1.3.0 is the new default Matrix client.</strong> Eleven nightshadeNeon effects, a <code>:effects</code> toggle, and the logout fix, with 90 tests passing. It's the premier terminal Matrix client, and it's what ships now.</p>
+    <p><strong>New wallpaper, too.</strong> Luna's neon Lain art is the default wallpaper now, and her voidspace portrait joins the picker. The site hero is the new look as well — same desk, now in OpenMono.</p>
+    <p><strong>Looking ahead: official ARM images target 1.8.</strong> The 8GB mini first, then the 16GB NVMe wired edition. Step zero is the 27W USB-C supply. More on that as it lands.</p>
+    <p><strong>On eiri now:</strong> run <code>navi-update</code> and it's all there. One honest note: customized configs are preserved by design, so a hand-customized terminal, waybar, or conky keeps its old font until you run <code>navi-wired-adopt</code> or edit the font lines by hand — and a theme only reaches the bar when you pick it again after the update.</p>
+    <p class="signoff">— xvoidsx</p>
+  </article>
+  <article class="post">
     <p class="date">15 OCTOBER 2026</p>
     <h2>navi is going for EAC Linux v2</h2>
     <p><strong>Gaming on navi is about to get serious.</strong> We're doing the work to support Easy Anti-Cheat's Linux v2 requirements — the piece standing between Linux distros and games like Fortnite.</p>
