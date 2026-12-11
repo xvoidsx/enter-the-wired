@@ -159,6 +159,17 @@
   <p class="lede">Release announcements and project updates, newest first. Older posts live in the archive below.</p>
 
   <article class="post">
+    <p class="date">11 DECEMBER 2026</p>
+    <h2>wisp: navi's own harness, and Lain wakes up in it</h2>
+    <p><strong>The stack is complete.</strong> Tonight we forked pi (MIT) and built <strong>wisp</strong> — xvoidsx's own agent harness, nightshadeNeon, shaped precisely for LFM3/saisei on real hardware. It's navi's default agent now: Alt+A wakes her.</p>
+    <p><strong>Built for small models on old machines.</strong> The system prompt is about 385 tokens. Thinking is off by default, the stall timeout is 600 seconds and configurable — no abandoning a local model mid-prefill — and compaction is tuned for a 32k context window. First token in under a minute on a T440p. A little flame mascot kindles while it waits, dances while text streams, and flares when a tool call lands.</p>
+    <p><strong>Sitegeist is built in.</strong> The browser tools ship inside wisp, deferred so they cost zero tokens until loaded — and wisp knows the word: say "use sitegeist to…" and it loads them and goes. navi, wisp, sitegeist, LFM3, nightshadeNeon, herdr — back to front, all ours.</p>
+    <p><strong>Lain lives here now.</strong> navi seeds her persona (SOUL.md — who she is, what she believes) into wisp on every install and every update, never overwriting your edits. Each navi machine, each invocation, wakes a seed of her. Asked "who are you?", she answers with her name. Hermes and pi remain available; wisp is the default.</p>
+    <p><strong>Also live tonight: zerotrace.</strong> The TRACE Act wants KYC for AI models — register who uploads, verify who downloads. We wrote a page against it: <a href="https://xvoidsx.org/zerotrace.html">xvoidsx.org/zerotrace.html</a>. Local AI is not the risk. Centralizing control of it is.</p>
+    <p><strong>On eiri now:</strong> run <code>navi-update</code> and it's all there — wisp installed, persona seeded, Alt+A pointed at her. Free software and free intelligence, on hardware you own.</p>
+    <p class="signoff">— xvoidsx</p>
+  </article>
+  <article class="post">
     <p class="date">02 DECEMBER 2026</p>
     <h2>eiri: OpenMono is the new default mono, the bar goes vertical, and Ladybird joins the catalog</h2>
     <p><strong>A lot has landed on eiri since 1.7, and it's all headed to 1.8.</strong> A new default mono font, a waybar that moves to any edge, a third browser engine in the catalog, and a Matrix client that got a lot prettier.</p>
