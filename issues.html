@@ -192,9 +192,10 @@
     </article>
 
     <article class="issue" id="edge-linux-002">
-      <header><span class="id">EDGE-LINUX-002</span><h3>"Use system title bar and borders" has no effect on Linux</h3><span class="st st-upstream">reported upstream</span></header>
+      <header><span class="id">EDGE-LINUX-002</span><h3>"Use system title bar and borders" has no effect on Linux</h3><span class="st st-fixed">fixed in dev channel</span></header>
       <p><strong>What's broken:</strong> enabling <em>Use system title bar and borders</em> in Edge's appearance settings produces no visual change on Linux. The toggle exists, the window ignores it.</p>
       <p><strong>What we've done:</strong> submitted alongside EDGE-LINUX-001 on 23 September 2026, same evidence package, same public log. Two issues, one submission session.</p>
+      <p><strong>Update — fixed in Dev, 18 December 2026:</strong> Raven verified on navi that system title bars now work — Edge hands its window chrome to the system like a well-behaved native app. That makes both bugs from our September submission fixed in the Dev channel: Copilot about three weeks after the report, the title bar about twelve. Whether our feedback contributed is unknown (the Edge team's internal bug notes aren't visible to us), but the timing is suggestive. Stable channel still pending verification, per our own rule: a vendor fix isn't done until it's confirmed on real navi hardware.</p>
       <p><strong>What it blocks:</strong> desktop integration. navi is a coherent desktop; a browser that can't hand its window chrome to the system compositor is a browser that always looks slightly foreign. Small, visible, fixable.</p>
     </article>
   </section>
