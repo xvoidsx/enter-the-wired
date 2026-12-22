@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta name="description" content="How a browser engine became part of the operating system — navi's webapp runtime, managed policy, browser lineup, upstream work, blackice, kirie, and accela.">
+<meta name="description" content="How a browser engine became part of the operating system — navi's webapp runtime, browser lineup, upstream work, blackice, kirie, and sitegeist.">
 <meta property="og:title" content="chromium — navi">
 <meta property="og:description" content="On navi, the browser is not just an app. It is an application runtime, a policy surface, a visual layer, and eventually a platform xvoidsx intends to shape.">
 <meta property="og:type" content="article">
@@ -33,7 +33,7 @@
   a { color: var(--pink); }
   a:visited { color: var(--green); }
   .wrap { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
-  .kicker { color: var(--green); font-size: 12px; letter-spacing: .28em; margin: 0 0 12px; }
+  .kicker { font-family: "OpenMono", ui-monospace, monospace; color: var(--green); font-size: 12px; letter-spacing: .28em; margin: 0 0 12px; }
   h1 { font-size: clamp(40px, 7vw, 72px); line-height: .95; margin: 0 0 8px; letter-spacing: -.02em; }
   h1 span { color: var(--pink); }
   .lede { color: var(--muted); max-width: 620px; margin: 0 0 12px; }
@@ -67,7 +67,7 @@
   .stop ul { margin: 0 0 14px; padding-left: 20px; color: var(--muted); font-size: 15.5px; }
   .stop li { margin: 8px 0; }
   .stop li strong { color: var(--paper); font-weight: 600; }
-  .stop code { color: var(--cyan); font-size: 13.5px; }
+  .stop code { font-family: "OpenMono", ui-monospace, monospace; color: var(--cyan); font-size: 13.5px; }
   .stop .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 14px; }
   .stop .flow .node { border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; color: var(--paper); background: rgba(255,16,240,.04); }
   .stop .flow .node small { display: block; color: var(--muted); font-size: 12px; }
@@ -188,7 +188,7 @@
   <p class="kicker">NAVI // CHROMIUM</p>
   <h1>the browser is <span>part of the OS.</span></h1>
   <p class="lede">On navi, the browser is not just an app. It is an <strong>application runtime</strong>, a <strong>policy surface</strong>, a <strong>visual layer</strong>, and eventually a platform we intend to shape ourselves. The web is navi's ideal app layer — portable, inspectable, offline-capable when we build it that way, and already understood by the tools people use every day.</p>
-  <p class="lede">The stack is already real: <strong>72 shipped webapp launchers</strong>, a webapp CLI, managed policy, and optional browser installers. Ownership is the next step — and the point was never Chromium for its own sake. It's a stable web runtime navi can integrate deeply <em>without taking choice away</em>.</p>
+  <p class="lede">The stack is already real: <strong>a 179-entry app catalog</strong>, a webapp CLI, per-browser defaults, and optional browser installers. Ownership is the next step — and the point was never Chromium for its own sake. It's a stable web runtime navi can integrate deeply <em>without taking choice away</em>.</p>
   <figure class="shot logo" id="chromium-logo">
     <img src="assets/chromium-logo.svg" alt="The Chromium logo — the open-source project navi's web stack is built on" title="click me">
   </figure>
@@ -196,13 +196,13 @@
 
   <nav class="chapters" aria-label="Chapters">
     <a href="#runtime"><span class="n">01</span> the webapp runtime</a>
-    <a href="#policy"><span class="n">02</span> managed policy</a>
+    <a href="#policy"><span class="n">02</span> defaults, lightly held</a>
     <a href="#lineup"><span class="n">03</span> the browser lineup</a>
     <a href="#edge"><span class="n">04</span> edge on navi</a>
     <a href="#upstream"><span class="n">05</span> upstream citizenship</a>
     <a href="#blackice"><span class="n">06</span> blackice</a>
-    <a href="#accela-foundation"><span class="n">07</span> accela's foundation</a>
-    <a href="#accela"><span class="n">08</span> accela's product layer</a>
+    <a href="#kirie"><span class="n">07</span> kirie</a>
+    <a href="#sitegeist"><span class="n">08</span> sitegeist</a>
     <a href="#roadmap"><span class="n">09</span> roadmap &amp; guardrails</a>
     <a href="#navicast"><span class="n">10</span> navicast</a>
   </nav>
@@ -222,7 +222,7 @@
     </div>
     <p>The public CLI is <code>navi-webapp</code> — <code>install</code>, <code>uninstall</code>, <code>list</code>, <code>doctor</code>. The wrapper translates a stable user-facing command into the catalog backend; <code>doctor</code> checks launchers, icons, caches, and common install mistakes.</p>
     <p><strong>Why app mode matters:</strong> the service gets an independent window in the compositor. Rofi launches it by name and icon, not by URL. Task switching treats it as an application surface. And the underlying engine still receives Chromium policy, extensions, and security updates.</p>
-    <p><strong>First-party front doors:</strong> navi radio, neighborli, glyyph, and the naviApps storefront make the strategy visible — the distro's own services arrive as web technology without feeling bolted on. Users add more from the 72-launcher catalog. The default install is curated rather than exhaustive; the wider catalog stays available on demand. Telegram and Element have moved toward native-app paths, which shows navi treats the web layer as a strong default mechanism rather than a dogma.</p>
+    <p><strong>First-party front doors:</strong> navi radio, neighborli, glyyph, and the naviApps storefront make the strategy visible — the distro's own services arrive as web technology without feeling bolted on. Users add more from the 179-entry catalog. The default install is curated rather than exhaustive; the wider catalog stays available on demand. Telegram and Element have moved toward native-app paths, which shows navi treats the web layer as a strong default mechanism rather than a dogma.</p>
     <h2 style="font-size: 24px; margin-top: 28px;">local-first engineering <span>keeps the app layer dependable</span></h2>
     <p>navi's web stack includes pages that never need to become public internet services. A local page should work as a local page — including when Chromium is already running.</p>
     <p><strong>The failure that shaped the design:</strong> the naviApps storefront originally read its catalog with <code>fetch()</code>. Under <code>file://</code>, that required a file-access flag — and Chromium can ignore new command-line flags when an existing browser process handles the request. So the store could fail in the most ordinary case: the browser was already open.</p>
@@ -231,7 +231,7 @@
     <ul>
       <li><strong>Offline-first means no hidden server.</strong> Local tools must work from the filesystem.</li>
       <li><strong>Existing browser state counts.</strong> A clean-launch test is not enough.</li>
-      <li><strong>Flags are part of the runtime contract.</strong> All 72 launcher files currently carry both <code>--app</code> and <code>--force-dark-mode</code>.</li>
+      <li><strong>Flags are part of the runtime contract.</strong> The launcher files currently carry both <code>--app</code> and <code>--force-dark-mode</code>.</li>
       <li><strong>Generated data must ship with its source.</strong> Catalog changes update both <code>apps.json</code> and <code>catalog.js</code>.</li>
     </ul>
     <p><strong>Deterministic dark mode:</strong> Chromium's system-theme detection can be unreliable on sway when the desktop portal isn't answering. navi puts a wrapper at <code>/usr/local/bin/chromium</code> that calls Debian's browser with <code>--force-dark-mode</code>, and a generated desktop override routes menu launches through that wrapper without modifying Debian's packaged file. User control remains: because navi's flag comes first, an explicit later <code>--force-light-mode</code> can override it. A curated default is not the same as a lock.</p>
@@ -239,48 +239,52 @@
   </section>
 
   <section class="stop now" id="policy">
-    <p class="state">SHIPPED · POLICY MANAGEMENT</p>
-    <h2>policy makes the baseline <span>coherent across profiles</span></h2>
-    <p>navi uses Chromium's managed policy layer to install a small, explicit set of browser components. The result is reproducible: a new profile still looks and behaves like navi.</p>
+    <p class="state">SHIPPED · DEFAULTS, LIGHTLY HELD</p>
+    <h2>coherence without <span>locking the user out</span></h2>
+    <p>navi's browser defaults have been through a few shapes, and the current one is deliberately lighter than the managed-policy design this page used to describe. The lesson: a default you cannot remove is a responsibility, and coherence is not worth taking the keys away.</p>
     <ul>
-      <li><strong>nightshadeNeon</strong> — the browser theme arrives on first launch and stays present while policy applies. <em>Deployed.</em></li>
-      <li><strong>blackice</strong> — xvoidsx's MV3 ad and tracker blocker, now the default policy-level blocker across navi's Chromium browsers. <em>Deployed.</em></li>
-      <li><strong>Proton Pass</strong> — the stable extension is pinned as part of the baseline. <em>Deployed.</em></li>
+      <li><strong>Brave gets the light touch, always.</strong> Brave is navi's default browser, and navi seeds appearance defaults only — ultradark, dark color scheme, wide address bar, compact tabs — into every installed Brave variant. No managed policy, no force-installed extensions. Shields covers ad and tracker blocking, so blackice stays Chromium-only. Existing profiles are never overwritten.</li>
+      <li><strong>Chromium's extensions are per-user, not policy.</strong> The nightshadeNeon theme and blackice install through Chromium's External Extensions mechanism, scoped to the user's own Chromium profile. An earlier force-install policy leaked into Chromium forks that share the policy directory, so it was retired. Unlike force-install, the user can remove these.</li>
+      <li><strong>No password manager is imposed.</strong> Proton Pass was removed from the baseline in September 2026; it remains a one-click webapp in naviApps for anyone who wants it. Users bring their own.</li>
+      <li><strong>The picker respects the exceptions.</strong> <code>navi-browser</code> switches the default browser and the webapp runtime together, and offers navi's managed policy only where it belongs — Brave, Chromium, and Helium are never offered it, each for a stated reason.</li>
     </ul>
-    <p>The policy is stored as JSON under <code>/etc/chromium/policies/managed/</code> and uses Chromium's <code>ExtensionInstallForcelist</code>. Force-installed items are installed silently and cannot be disabled or removed by the user while the policy remains in effect.</p>
-    <p><strong>What this buys:</strong> coherence — theme and security defaults don't depend on profile sync. Privacy by default — blocking is present before anyone shops for an extension. Supportability — bug reports begin from a known baseline. Recovery — the baseline is reconstructed by redeployment, not by profile surgery.</p>
-    <p><strong>What this obligates:</strong> keep the list small — a non-removable default carries more responsibility than a recommendation. Pin stable channels only; no beta surprises. State ownership honestly: blackice is xvoidsx's fork of uBlock Origin Lite (engine © Raymond Hill), Proton Pass is Proton's. Test browser coverage, because policy directories differ across Chromium-family packages. Coherence is useful only when the user can understand what's being enforced and why.</p>
+    <p><strong>What this buys:</strong> a new profile still looks and behaves like navi, blocking is present before anyone shops for an extension, and every default can be understood, changed, or removed by the person using the machine. A curated default is not the same as a lock.</p>
     <a class="top-link" href="#top">↑ back to top</a>
   </section>
 
   <section class="stop" id="lineup">
     <p class="state">THE BROWSER LINEUP</p>
     <h2>one runtime contract, <span>several browser choices</span></h2>
-    <p>navi can be opinionated about the integration layer without pretending there is one correct browser for everyone.</p>
+    <p>navi can be opinionated about the integration layer without pretending there is one correct browser for everyone. The stance, settled in late 2026: support all three favourite engines and their forks, don't pick a winner. No WebKit, though — nothing besides GNOME Web uses it, and navi won't pull in GNOME stuff for it.</p>
     <ul>
-      <li><strong>Chromium — the default today.</strong> Debian's Chromium is the known baseline. navi's wrapper, launcher overrides, app windows, and policy are designed around it and exercised by the default install.</li>
-      <li><strong>Helium</strong> — an open-source Chromium browser by imput, available in navi-extras as a user choice.</li>
-      <li><strong>kirie</strong> — xvoidsx's qutebrowser-based minimal browser. Keyboard-driven, lightweight, shipping now as navi's minimal tier.</li>
-      <li><strong>Microsoft Edge — a candidate option.</strong> Being evaluated as a user choice, not a default. Its Linux build looks at home under nightshadeNeon and its performance controls are unusually granular. Its telemetry model doesn't match navi's zero-telemetry direction, so that tradeoff belongs in the recommendation rather than in fine print.</li>
-      <li><strong>Brave — loved, not just listed.</strong> Brave is the rare Chromium browser that treats privacy as the product: built-in ad and tracker blocking, fingerprinting resistance, no account required. It arrives already aligned with navi's direction instead of needing navi's policy layer to fix it first. Brave Nightly is in navi-extras for anyone who wants it as a daily driver.</li>
-      <li><strong>Google Chrome — the reference build.</strong> When something renders oddly in a fork, Chrome is the control experiment: stock Chromium plus Google's services, straight from Google's own repository. Its telemetry model is Google's, which is exactly why it's a choice here and never the default. In navi-extras for anyone who needs the real thing.</li>
-      <li><strong>Yandex Browser — the new arrival.</strong> The newest addition to navi-extras, with its own take on the Chromium experience. Early days: the installer just landed, so this bullet grows up as we learn how it behaves on navi. Choice means choice — good tech is good tech, wherever it's from.</li>
-      <li><strong>One menu, no surprises.</strong> Chromium ships with the system; every browser above it installs through navi-extras. Installer scripts live under <code>scripts/installers/</code>, deploy to <code>/usr/share/navi/installers/</code>, and are never run by the main installer. One optional browser failure must not endanger the operating-system install.</li>
+      <li><strong>Brave — the default.</strong> The rare Chromium browser that treats privacy as the product: built-in ad and tracker blocking, fingerprinting resistance, no account required. It arrives already aligned with navi's direction instead of needing navi's defaults to fix it first. Release, Nightly, and Origin variants all get the same seeded navi vision.</li>
+      <li><strong>Chromium — the baseline.</strong> Debian's Chromium is the known reference: navi's wrapper, app windows, nightshadeNeon theme, and blackice are designed around it and exercised by the default install.</li>
+      <li><strong>Vivaldi — the power-user's Chromium.</strong> Shipped in navi, with xvoidsx's nightshadeNeon theme published in the Vivaldi store. One of Raven's favourite browsers, right behind Brave.</li>
+      <li><strong>Helium</strong> — an open-source Chromium browser by imput, available in navi-extras as a user choice. It earned its keep in December 2026 as the bench where the new blackice build proved itself on YouTube: no ads.</li>
+      <li><strong>Ardia</strong> — a Chromium browser with an Arc-style sidebar, uBlock Origin built in, GPL-3.0. Raven fell for it in November 2026; sitegeist supports it and the bridge is bench-verified working there.</li>
+      <li><strong>Microsoft Edge — a user choice, genuinely liked.</strong> "A fine chromium," and Raven is glad to finally have it at home on navi. Its telemetry model doesn't match navi's zero-telemetry direction, so it stays optional — but optional is not a euphemism here. The next chapter is the full story.</li>
+      <li><strong>Google Chrome and Canary — the reference builds.</strong> When something renders oddly in a fork, Chrome is the control experiment. Canary is Raven's favourite way to use "proper" Chrome. Google's telemetry model is exactly why these are choices and never the default.</li>
+      <li><strong>Yandex Browser</strong> — in navi-extras with its own take on the Chromium experience. Choice means choice — good tech is good tech, wherever it's from.</li>
+      <li><strong>Firefox — loved and shipped.</strong> The second engine, present on its own merits, not as a fallback.</li>
+      <li><strong>Ladybird — the independent engine.</strong> Alpha-tested since November 2026 and in naviApps since 30 November, installed from Ladybird's own APT repo rather than a flatpak. YouTube runs frictionless, navi's own sites render great, and Raven is truly loving the Ladybird world being built — Android build included. Extension support is young: blackice loads and its popup renders, but blocking there is not proven, and this page won't claim otherwise until a bench says so.</li>
+      <li><strong>Elaris</strong> — a Ladybird-based browser Raven alpha-tests and reports bugs on, talking with its developer Theo. Beautiful, fluid, a minimal URL bar that stands out. It joins navi as an installable option when it's ready, not before.</li>
+      <li><strong>kirie</strong> — xvoidsx's own keyboard-driven browser, built on qutebrowser. It gets its own chapter below.</li>
+      <li><strong>One menu, no surprises.</strong> Optional browsers install through navi-extras and naviApps. Installer scripts live under <code>scripts/installers/</code>, deploy to <code>/usr/share/navi/installers/</code>, and are never run by the main installer. One optional browser failure must not endanger the operating-system install.</li>
     </ul>
-    <p><strong>Shipped: the browser picker.</strong> <code>navi-browser</code> detects installed Chromium-family browsers, runs a headless launch smoke test, and sets one canonical default in <code>~/.config/navi/default-browser</code>. Webapp launchers resolve that setting at launch time instead of hardcoding <code>chromium</code> — choose Brave and every webapp runs under <code>brave-browser --app</code>. Switching browsers also offers to deploy navi's managed policy (theme, blackice, Proton Pass) to the new browser's policy directory, which the picker locates by probing each browser binary for its compiled-in policy path. The scope stays Chromium-based because app mode and managed-policy behavior are the contract navi can support consistently. Choice preserved, integration tested.</p>
+    <p><strong>Shipped: the browser picker.</strong> <code>navi-browser</code> detects installed Chromium-family browsers, runs a launch smoke test, and sets one canonical default. Webapp launchers resolve that setting at launch time instead of hardcoding a browser — choose Brave and every webapp runs under Brave. The scope stays Chromium-based because app mode and extension behavior are the contract navi can support consistently. Choice preserved, integration tested.</p>
     <a class="top-link" href="#top">↑ back to top</a>
   </section>
 
   <section class="stop" id="edge">
     <p class="state">MICROSOFT EDGE ON NAVI</p>
-    <h2>edge has a real efficiency case — <span>and visible linux debt</span></h2>
+    <h2>edge at home on navi — <span>and its linux debt, paid down</span></h2>
     <figure class="shot">
       <img src="assets/edge-nightshade-neon.png" alt="Microsoft Edge Dev running on navi with the nightshadeNeon theme applied">
       <figcaption><strong>Figure 1.</strong> Microsoft Edge Dev on navi with nightshadeNeon applied. The fit is not hypothetical: Edge already participates in the distro's visual language.</figcaption>
     </figure>
     <p><strong>Why it's worth supporting:</strong> Edge exposes sleeping-tab controls that put inactive tabs to sleep, let users choose the inactivity interval, and allow exceptions. Microsoft describes the feature as a way to reduce memory and CPU use. That is not a benchmark claim for navi hardware — it is a product capability with obvious relevance to low-power systems and machines with limited memory.</p>
     <p><strong>Why it's not the default:</strong> navi's direction is zero telemetry. Edge's product and account stack makes it a tradeoff rather than a clean philosophical fit. The honest position is stronger: users who value Edge's workflow or efficiency controls should be able to choose it, while navi states clearly why it remains optional.</p>
-    <p><strong>The integration bar:</strong> visual fit is necessary but not sufficient. A browser option also needs dependable Linux window behavior, working first-party controls, predictable updates, policy compatibility, and app-mode launches that survive real daily use.</p>
+    <p><strong>The integration bar:</strong> visual fit is necessary but not sufficient. A browser option also needs dependable Linux window behavior, working first-party controls, predictable updates, and app-mode launches that survive real daily use. In December 2026 Raven called Edge "a fine chromium" and said he was glad to finally have it at home on navi — the bar is being met, in the Dev channel first. The upstream chapter below is the evidence.</p>
     <a class="top-link" href="#top">↑ back to top</a>
   </section>
 
@@ -295,74 +299,57 @@
     </table>
     <p><strong>23 September 2026 — evidence sent upstream.</strong> Raven submitted both issues through Edge's built-in feedback system with a screenshot, a screen recording, and a detailed write-up, identifying himself as a navi maintainer who wants Edge to be a reliable distro option.</p>
     <p><strong>Now:</strong> a public record is maintained — <code>docs/edge-linux-feedback.md</code> keeps the issue IDs, exact behavior, submission history, and current status in one place. Both issues are also tracked with their status on our <a href="issues.html">issues page</a>, alongside every other bug we know about — ours and upstream's.</p>
-    <p><strong>When fixed:</strong> verify on navi. The tracker calls for testing on eiri's Debian trixie base, against Edge Dev and Stable, on real navi hardware. A vendor response is not the same as a verified fix.</p>
+    <p><strong>December 2026: both fixed in Dev.</strong> The Copilot button was verified working in October; system title bars were verified on navi on 18 December, just working. Stable verification is still pending for both, and whether Raven's reports caused the fixes is unproven — the timing is suggestive, and that is all anyone can honestly claim. A vendor response is not the same as a verified fix, so the tracker stays open until Stable proves it on real navi hardware.</p>
     <p>A distro maintainer lobbying Microsoft for better Linux support is unusual leverage. It should be spent deliberately: reproducible behavior, visual evidence, one public status page, no inflated claims. A private patch shifts maintenance onto navi and hides the Linux problem from everyone else; an upstream repair improves Edge for other distributions too.</p>
     <a class="top-link" href="#top">↑ back to top</a>
   </section>
 
-  <section class="stop next" id="blackice">
-    <p class="state">PRIVACY LAYER</p>
+  <section class="stop now" id="blackice">
+    <p class="state">PRIVACY LAYER · SHIPPED</p>
     <h2>blackice: <span>prettier privacy</span>, owned infrastructure</h2>
-    <p class="lede">blackice is available on extension stores for every Chromium browser, ships installed by default on navi's Chromium, and will be baked into accela when it's ready.</p>
-    
+    <p class="lede">blackice ships installed by default on navi's Chromium, and the December 2026 build is live on the Chrome Web Store.</p>
     <p><strong>What blackice is:</strong> xvoidsx's GPLv3 fork of uBlock Origin Lite — a Manifest V3 ad and tracker blocker with a nightshadeNeon interface. The blocking engine, filter-list machinery, and Declarative Net Request conversion remain upstream work. Raymond Hill's copyright and the uBlock Origin contributors' notices stay intact; xvoidsx adds its copyright only to its own interface, branding, defaults, and genuine curated-list work.</p>
-    <p><strong>Boundaries that protect credibility:</strong> never present blackice as an official uBlock project. Never dogfood it beside uBO or uBOL — overlapping blockers fight over the same requests. Never show fake statistics, controls, or placeholder lists. Keep the Chromium build as the supported target — no other target gets claimed until it’s packaged and tested. Change the navi policy only after the dogfood gate passes.</p>
-    <p><strong>One brand, one engine:</strong> blackice is the extension, full stop — running in Chromium browsers today, baked into accela tomorrow. The extension <em>is</em> the architecture.</p>
+    <p><strong>December 2026:</strong> blackice synced to upstream uBlock Origin Lite 2026.1218.1630 — a three-month engine jump that included a picker XSS fix — carrying 58 rulesets including brave-unbreak and a curated AI-slop list. The interface now speaks <strong>OpenMono</strong>, navi's default mono, bundled locally with no remote fetch; Inter stays as the fallback face. Raven benched build <strong>2026.1221.716</strong> in Helium — YouTube, no ads — submitted it to the Chrome Web Store and Edge Add-ons himself, and Chrome published it publicly the same day. Edge's status was not stated in that notice, so this page doesn't claim it.</p>
+    <p><strong>Boundaries that protect credibility:</strong> never present blackice as an official uBlock project. Never dogfood it beside uBO or uBOL — overlapping blockers fight over the same requests. Never show fake statistics. Chromium is the main target and stays pure: store builds contain no experimental engine code, and nothing ships that would trigger a store rejection if it can be helped. Firefox and Ladybird variants are parked for their own night — Ladybird has no Declarative Net Request yet, a prototype fallback engine exists, and blocking there gets claimed only after it passes on Raven's bench, not before.</p>
+    <p><strong>One brand, one engine:</strong> blackice is the extension, full stop. The extension <em>is</em> the architecture.</p>
     <a class="top-link" href="#top">↑ back to top</a>
   </section>
 
-  <section class="stop next" id="accela-foundation">
-    <p class="state">ACCELA FOUNDATION</p>
-    <h2>ungoogled-chromium is the base, <span>xvoidsx owns the vision</span></h2>
-    <p>accela forks ungoogled-chromium directly — a clean de-googled base with no one else's vision baked in. blackice ships built in as the extension, nightshadeNeon is the native theme, and agentic/smallweb features layer on top in sequence. accela aims to remain a legible patch set instead of becoming an opaque Chromium tree.</p>
-    <p><strong>What navi must watch:</strong> build infrastructure — Chromium builds take hours and ~100GB disk. Rebase cadence — every Chromium release (4 weeks) means rebasing the patch set. The work begins when build infrastructure lands.</p>
-    <div class="flow" aria-label="accela base pipeline">
-      <span class="node">chromium<small>the engine &amp; web platform</small></span>
-      <span class="arrow">→</span>
-      <span class="node">ungoogled-chromium<small>the de-Googled patch foundation</small></span>
-      <span class="arrow">→</span>
-      <span class="node">kirie<small>minimal tier, shipping now</small></span>
-      <span class="arrow">→</span>
-      <span class="node">accela<small>the xvoidsx experience &amp; policy layer</small></span>
-    </div>
-    <p><strong>Clean base, xvoidsx vision.</strong> accela starts from ungoogled-chromium — de-googled, unopinionated, no one else's product decisions baked in. xvoidsx owns the patch stack: blackice built in, nightshadeNeon native, agentic and smallweb features in sequence. kirie covers the minimal tier today; accela is the flagship when build infrastructure lands.</p>
-    <a class="top-link" href="#top">↑ back to top</a>
-  </section>
-
-  <section class="stop future" id="accela">
-    <p class="state">THE HORIZON · ACCELA PRODUCT LAYER</p>
-    <h2>the goal is a navi-native browser, <span>not a logo swap</span></h2>
-    <p>accela is where the browser becomes an owned interface to the wired: visual identity, privacy, search, agents, and the smallweb designed as one system.</p>
-    <figure class="shot logo">
-      <img src="assets/accela-logo.png" alt="The accela logo: a dark eclipse ring, neon pink over neon green, cut by a chrome slash with a lit core">
-      <figcaption><strong>The accela mark, locked September 2026.</strong> The pink-and-green eclipse with the chrome slash — simple color blocking a browser tab can carry, and a slash no other browser on earth uses.</figcaption>
-    </figure>
+  <section class="stop now" id="kirie">
+    <p class="state">SHIPPED · XVOIDSX'S OWN BROWSER</p>
+    <h2>kirie: the browser as <span>a paper cut</span></h2>
+    <p>Where this page once promised a future Chromium fork, the browser xvoidsx actually ships is <strong>kirie</strong> — a keyboard-driven browser built on qutebrowser, named in October 2026 with a nod to <em>kiri-e</em>, paper cutting. The config is the product: nightshadeNeon theme, OpenMono UI and startpage, navi bangs, and chromeless windows that make webapps feel native. It is navi's minimal tier, and it is not a placeholder — it blocks YouTube ads and Raven drives it daily.</p>
     <ul>
-      <li><strong>Smallweb built in</strong> — gemini and other smallweb paths become first-class navigation, not specialist afterthoughts.</li>
-      <li><strong>Zero telemetry</strong> — no analytics or product surveillance added by xvoidsx; privacy is an architecture constraint.</li>
-      <li><strong>Prettier privacy</strong> — blackice makes privacy beautiful: the same Manifest V3 engine, dressed in nightshadeNeon, baked into the browser.</li>
-      <li><strong>Hey Lain</strong> — local and cloud agent support replaces the generic "AI Mode" story with a navi-native assistant surface.</li>
-      <li><strong>Private search</strong> — a privacy-respecting search layer with a smallweb-scoped index as the long-term wedge.</li>
-      <li><strong>Native bangs</strong> — <code>!radio</code>, <code>!nl</code>, <code>!apps</code>, <code>!wired</code> turn the address bar into a map of navi's own front doors.</li>
+      <li><strong>Real adblocking, six lists deep.</strong> EasyList, EasyPrivacy, brave-unbreak, and uBlock Origin's filters, quick-fixes, and unbreak lists run through qutebrowser's adblock engine — the same brave-unbreak list blackice carries, no conversion needed. The catch, found in a November 2026 audit: the engine is a Python package Debian trixie doesn't ship, so fresh installs silently fell back to hosts blocking with the lists inert. navi's installer now installs the engine by default, best-effort, so the lists actually engage.</li>
+      <li><strong>It presents as Chrome, on purpose.</strong> Sites that reject QtWebEngine's user agent — Google sign-in included — accept kirie because its UA pin tracks the current Chrome stable major. Blending into the Chrome population is the better fingerprinting posture; a stale version would be the distinctive one.</li>
+      <li><strong>Keyboard-first, wired-native.</strong> Vim-style navigation, a startpage that says KIRIE in neon, and bangs that turn the address bar into a map of navi's own front doors. Lightweight enough for the oldest hardware navi supports — permacomputing is a feature, not a constraint.</li>
     </ul>
-    <p><strong>"Wallpaper is the theme":</strong> Chromium's native color extraction can use a new-tab-page wallpaper to tint the wider browser chrome. In Raven's navi tests, pulsegrid, katakana rain, and jellyfish each produced coherent palettes without the muddy mappings seen with an external theme. That suggests a stronger accela model: the selected navi gifpaper becomes the browser's visual source of truth. Leading default: <strong>pulsegrid</strong> — the boldest statement of the navi visual language, static frame on older hardware, animation as an explicit option. Showcase alternative: <strong>jellyfish</strong> — a softer pink-purple-plum palette proving the same system can change mood without losing coherence.</p>
-    <p>The default new-tab shortcuts should point to navi's front doors — neighborli, navi radio, glyyph, naviApps, and the navi site — rather than one maintainer's personal history. Personalization begins from a useful public baseline.</p>
+    <p><strong>The honest shape of ownership:</strong> kirie is a configuration layer over qutebrowser's Chromium-based QtWebEngine, not a forked engine. That is the point. xvoidsx owns the experience, the defaults, and the taste, without pretending a small team should rebase Chromium every four weeks. If a flagship browser ever comes, it will have to earn its way past what kirie already does.</p>
+    <a class="top-link" href="#top">↑ back to top</a>
+  </section>
+
+  <section class="stop now" id="sitegeist">
+    <p class="state">SHIPPED · THE AGENT IN THE BROWSER</p>
+    <h2>sitegeist: local intelligence, <span>hands on the web</span></h2>
+    <p>The other half of owning the browser layer is giving navi's agents hands. <strong>sitegeist</strong> is xvoidsx's fork of the browser sidebar assistant — nightshadeNeon themed, Ollama-first, running local models against real pages. Version 1.4.2 added Ardia support with the bridge bench-verified there; the installer covers the Chromium family broadly, Brave, Edge, Chrome, Vivaldi, Helium, and friends.</p>
+    <p>Sitegeist access is a hard requirement for any main-driver agent harness on navi: wisp, navi's default harness, ships the sitegeist browser tools built in, deferred so they cost zero tokens until loaded. Say "use sitegeist to…" and Lain loads them and goes — tabs, navigate, search, read. The browser stops being a place the agent describes and becomes a place the agent works, with the model running on hardware you own.</p>
+    <p><strong>Guardrails:</strong> local-first inference, no cloud required, and the same honesty rules as everywhere else on this page — a harness that can't use sitegeist isn't a main-driver fit, and that gets said plainly rather than worked around quietly.</p>
     <a class="top-link" href="#top">↑ back to top</a>
   </section>
 
   <section class="stop" id="roadmap">
     <p class="state">ROADMAP AND GUARDRAILS</p>
     <h2>own more of the layer <span>without outrunning the proof</span></h2>
-    <p>The sequence matters. navi can deepen Chromium integration now while keeping accela on the horizon rather than turning it into the next-release bottleneck.</p>
+    <p>The sequence matters. navi deepens browser integration where ownership pays — defaults, privacy, kirie, sitegeist — without turning a flagship fork into the next-release bottleneck.</p>
     <ul>
-      <li><strong>Now</strong> — harden the shipped contract. Keep Chromium, the 72 app launchers, local catalog behavior, deterministic dark mode, and current policy supportable on real navi hardware.</li>
-      <li><strong>Next</strong> — make browser choice explicit. Build the settings TUI, a canonical browser setting, detection, app-mode tests, and clear fallback behavior.</li>
-      <li><strong>In parallel</strong> — push upstream. Track Edge Linux issues; verify vendor fixes instead of closing them on response alone.</li>
-      <li><strong>After proof</strong> — graduate blackice. Replace the uBOL policy entry only after the extension survives normal use and the packaging path is ready.</li>
-      <li><strong>Later</strong> — begin accela in sequence. The roadmap places it after the desktop navi launch, navidroid, and eiri work: a strategic horizon, not the next checkbox.</li>
+      <li><strong>Now</strong> — harden the shipped contract. Keep Brave and Chromium, the app catalog, local catalog behavior, deterministic dark mode, and the per-user defaults supportable on real navi hardware.</li>
+      <li><strong>Next</strong> — navi 1.8, the aesthetic one: a chef's-kiss pass over the desktop the browsers live in, waybar themes horizontal and vertical, translucency so the gifpapers glow through.</li>
+      <li><strong>In parallel</strong> — push upstream. Both Edge Linux issues are fixed in Dev; verify them in Stable instead of closing on response alone.</li>
+      <li><strong>After proof</strong> — blackice beyond Chromium. Firefox and Ladybird get their own night; blocking gets claimed only after a bench proves it.</li>
+      <li><strong>Later</strong> — Elaris as an installable option when it's ready, and whatever the Ladybird ecosystem makes possible as its extension support matures.</li>
     </ul>
     <p><strong>Non-negotiable principles:</strong> additive, not purist — a strong default doesn't require purging alternatives. Choice preserved — users choose the browser while navi owns the compatibility contract. Zero telemetry — xvoidsx-owned layers collect nothing by default. Open models, open web — agent features should widen the web rather than trap it inside one provider.</p>
-    <p><strong>Scope boundaries:</strong> Safari is explicitly out of scope. Edge remains optional even if its Linux bugs are fixed. accela should not claim integrations before they exist.</p>
+    <p><strong>Scope boundaries:</strong> Safari is explicitly out of scope. Edge remains optional even with its Linux bugs fixed in Dev. Nothing on this page claims an integration before it exists.</p>
     <p>Choice does not come from refusing to make decisions. It comes from making the integration legible, keeping alternatives available, and separating what ships from what is merely planned.</p>
     <a class="top-link" href="#top">↑ back to top</a>
   </section>
@@ -370,7 +357,7 @@
   <section class="stop" id="navicast">
     <p class="state">THE HORIZON &middot; NAVICAST</p>
     <h2>navicast: <span>casting without the cloud</span></h2>
-    <p>Chromium invites you to cast media to connected devices from any page &mdash; and privacy forks strip that component out, because it needs Google&rsquo;s keys and proprietary bits. accela can&rsquo;t ship Google&rsquo;s cast cleanly, so the gap becomes the feature: navi&rsquo;s own casting.</p>
+    <p>Chromium invites you to cast media to connected devices from any page &mdash; and privacy forks strip that component out, because it needs Google&rsquo;s keys and proprietary bits. kirie can&rsquo;t ship Google&rsquo;s cast cleanly, so the gap becomes the feature: navi&rsquo;s own casting.</p>
     <ul>
       <li><strong>Open and LAN-local.</strong> An xvoidsx casting protocol with local discovery, no account, no cloud, no telemetry. Media never leaves your network.</li>
       <li><strong>Every navi machine is both sender and receiver.</strong> Cast a tab, a video, or music from the laptop to the machine behind the TV &mdash; or to another navi box entirely.</li>
@@ -383,12 +370,13 @@
   <section class="stop">
     <p class="state">CLOSING / REFERENCE</p>
     <h2>the browser is the user's <span>agent on the web</span></h2>
-    <p>navi treats that role as infrastructure worth understanding and, piece by piece, worth owning. Today's stack is deliberately practical: Debian Chromium, app-mode windows, local pages, Rofi launchers, managed extensions, and optional alternatives. Tomorrow's stack is more ambitious: a user-selectable Chromium runtime, blackice as an owned privacy layer, and accela as the browser where navi's visual, smallweb, search, casting, and agent ideas meet.</p>
-    <p>The continuity matters more than the brand name. navi is not waiting for accela to begin integrating the browser well, and it is not using today's Chromium dependence as an excuse to avoid owning tomorrow's design.</p>
+    <p>navi treats that role as infrastructure worth understanding and, piece by piece, worth owning. Today's stack is deliberately practical: Brave by default, Chromium as baseline, app-mode windows, local pages, Rofi launchers, per-user defaults, and a lineup that spans all three engines. The owned layers are real now: blackice as the privacy layer, kirie as xvoidsx's own browser, sitegeist as the agent's hands on the web.</p>
+    <p>The continuity matters more than the brand name. navi did not wait for a flagship fork to begin integrating the browser well, and it is not using today's Chromium dependence as an excuse to avoid owning the design where ownership actually pays.</p>
     <ul>
       <li><code>wired/scripts/naviwebapp.sh</code> — public webapp CLI</li>
       <li><code>wired/naviApps/</code> — catalog, launchers, icons, local store</li>
-      <li><code>wired/chromium/</code> — policy and dark-mode wrapper</li>
+      <li><code>wired/chromium/</code> — external extensions and dark-mode wrapper</li>
+      <li><code>wired/qutebrowser/</code> — kirie, config and startpage</li>
       <li><code>scripts/installers/</code> — optional browser installers</li>
       <li><code>docs/edge-linux-feedback.md</code> — public Edge issue tracker</li>
     </ul>
@@ -402,8 +390,9 @@
       <li>Microsoft Edge performance features — sleeping tabs and configuration.</li>
       <li>navi Edge-on-Linux feedback tracker — issue details and submission log.</li>
       <li>xvoidsx/blackice — scope, attribution, license, and supported target.</li>
+      <li>xvoidsx/sitegeist — the browser assistant fork, 1.4.2.</li>
     </ol>
-    <p style="font-size: 13px;">Status note: "shipped", "dogfooding", and "planned" describe project state as of 23 September 2026. Planned items are not presented as shipped features. — <em>open models, open web</em></p>
+    <p style="font-size: 13px;">Status note: "shipped", "dogfooding", and "planned" describe project state as of 22 December 2026. Planned items are not presented as shipped features. — <em>open models, open web</em></p>
   </section>
 
   <footer>
