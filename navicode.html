@@ -6,7 +6,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="description" content="naviCode is xvoidsx's VSCodium distribution — the familiar editor remade in nightshadeNeon, with Lain in the sidebar and agents in the terminal.">
 <meta property="og:title" content="navicode — navi">
-<meta property="og:description" content="navi's graphical editor from eiri: VSCodium with the nightshadeNeon theme and Rina Hermes ACP pre-installed, shipping with navi.">
+<meta property="og:description" content="navi's graphical editor from eiri: VSCodium with the nightshadeNeon theme, shipping with navi; wisp, omp, and opencode are the default agents, with Hermes optional in naviApps.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://navi.xvoidsx.org/navicode.html">
 <meta property="og:image" content="https://navi.xvoidsx.org/assets/navicode-shot.png">
@@ -175,7 +175,7 @@
     <ul>
       <li><strong>VSCodium</strong> — the editor itself, from the official apt repo (<code>download.vscodium.com</code>), package <code>codium</code>. The extension ecosystem you already know, minus the phone-home.</li>
       <li><strong>nightshadeNeon</strong> — the theme, pre-installed. The editor looks like the rest of navi because it is the rest of navi: the same neon-on-black language as the terminal, the bar, and the browser.</li>
-      <li><strong>Rina Hermes ACP</strong> — the agent extension, pre-installed. Lain sits in the sidebar through the Hermes ACP connection, so the agent that builds navi is one click from the code it builds.</li>
+      <li><strong>Rina Hermes ACP</strong> — the agent extension, there when Hermes is installed. Hermes is an optional naviApps install now; wisp, omp, and opencode ship by default. With Hermes in place, Lain sits in the sidebar through the Hermes ACP connection, one click from the code it builds.</li>
       <li><strong>Both architectures</strong> — amd64 and arm64 from the same repo, so the Pi machines and the x86 benches run the same editor.</li>
     </ul>
     <p>The repo is <a href="https://github.com/xvoidsx/naviCode">github.com/xvoidsx/naviCode</a>.</p>
@@ -185,7 +185,7 @@
   <section class="stop now" id="agents">
     <p class="state">SHIPPED · THE AGENT LAYER</p>
     <h2>agents in the <span>same window</span></h2>
-    <p>The sidebar agent is Lain, through the pre-installed Rina Hermes ACP extension — the same agent story as the rest of navi, not a separate one invented for the editor. But naviCode doesn't lock you to one agent: the integrated terminal runs navi's terminal agents too.</p>
+    <p>With optional Hermes installed from naviApps, the sidebar agent is Lain, through the Rina Hermes ACP extension — the same agent story as the rest of navi, not a separate one invented for the editor. naviCode doesn't lock you to one agent either way: the integrated terminal runs navi's default agents — wisp, omp, and opencode — too.</p>
     <p>The screenshot above is Raven's own setup: <strong>two DeepSeek agents running in opencode</strong> panels beside the code — not the Hermes sidebar, a different agent in a different surface, in the same window. That's the shape of the thing: the editor is where the agents already are, whichever one the work calls for. The wider agent story lives on the <a href="agents.html">agents</a> and <a href="navivim-agents.html">navivim-agents</a> pages.</p>
     <a class="top-link" href="#top">↑ back to top</a>
   </section>

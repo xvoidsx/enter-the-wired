@@ -179,8 +179,10 @@ whole desktop.</p>
 <li><strong>Additive, not purist.</strong> We add our stack alongside upstream tools; we
   don't purge theirs. doas is the navi-native way up, sudo stays as the
   compatibility layer. GTK3 stays as long as possible; choice is preserved.</li>
-<li><strong>Agent-native.</strong> ollama, wisp, opencode, omp, goose, and herdr ship out of the
-  box. The OS is a window to the smallweb (amfora for Gemini, glyyph for
+<li><strong>Agent-native.</strong> ollama, wisp (default harness), opencode, omp, and herdr
+  (runtime) ship out of the box; hermes, goose, codex, antigravity,
+  openclaw and pi are optional via navi-extras / the naviApps agents
+  shelf (2026-12-29 sweep — navi-update never uninstalls them). The OS is a window to the smallweb (amfora for Gemini, glyyph for
   Nostr, neighborli fediverse instance, navi radio).</li>
 <li><strong>Customized configs are sacred.</strong> The updater <em>preserves</em> user-customized
   configs by design. New stock defaults never silently overwrite them —
@@ -448,7 +450,8 @@ model — heretic-abliterated LFM3 Q4_K_M, provisioned by install.sh /
 <code>navi-saisei-pull.service</code> from <code>wired/lain/Modelfile.saisei-abliterated</code>;
 existing users' wisp config/SOUL are never rewritten, miko shelved until
 the Minico abliterate is duped), then
-hermes (Lain) via <code>navi-lain</code>, then opencode — and the center's harnesses tab shows the same default
+hermes (Lain, optional — only when its binary is present) via
+<code>navi-lain</code>, then opencode — and the center's harnesses tab shows the same default
 (pink ♥), so the marker and Alt+A never disagree.</p>
 <p>Scope is honest by design: herdr only sees its own panes, so bare-terminal
 agents are invisible — tooltips say "in herdr" and never claim global
